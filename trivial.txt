@@ -1402,7 +1402,9 @@ init (irc)
 update fuzzy docs for new function names
 	sidebar-search feature
 
-dyk: sidebar-scoping for functions?
+dyk:
+	sidebar-scoping for functions?
+	preview-scoping for functions?
 
 distinguish between MFF_DEPRECATED and MFF_SYNONYM?
 
@@ -1436,4 +1438,16 @@ functions
 	adding a duplicate entry in OpIndex improves things
 		it puts "display-message" into the generic bindings help
 		but the help still uses the *generic* help text -- activate entry
+
+<no-resolve> function to preface actions?  HOW?
+	or <config-save><enter-command>set resolve=no<enter>...<config-restore>
+	<config-restore> optional?  macro ending => restore?
+
+<copy-to-clipboard>
+	need external command to do the work
+	copy what exactly?
+	Index: FULL line?
+	Pager: weeded email
+	Compose: ???
+	Simple: FULL line?
 
