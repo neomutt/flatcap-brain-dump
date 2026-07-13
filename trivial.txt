@@ -1451,3 +1451,14 @@ functions
 	Compose: ???
 	Simple: FULL line?
 
+config $ispell -> $spelling_command ?
+	expando %f %{file} (%s for compat?)
+
+<limit-current-thread> followed by <show-limit> says
+	no limit in effect
+	_could_ display "Thread of Message-Id: XYZ"
+
+replace urlview with urlscan in config/docs/spec
+
+setting history_format doesn't refresh history
+
