@@ -15,6 +15,7 @@ doc tags in alias, mail to user ml
 	add to dyk
 
 good first issue?
+	no.  patterns need liberating first
 	add tag-pattern to the browser -- useful for compose-attach
 		if multi-selection is allowed
 	fix auto-tag PR first
@@ -35,7 +36,7 @@ extend
 		color header green default '^Subject: (.*)' 1
 	match the text of the subject only
 
-$attach_status to configure the AttachBar
+$attach_status to configure the AttachBar (Compose)
 	default to "Attachments" ?
 	or "Attachments: %n"
 	what else could we display?
@@ -1202,6 +1203,10 @@ in address book, if you cause an error it gets lost
 update my config to use long expandos
 	set alias_format= "%3{number} %{flags}%{tagged} %-15{alias} %-56{address} │ %{comment}%{padding-hard: }%{tags}"
 	set alias_format= "%3{number} %{flags}%{tagged} %-15.15{alias} %-26.26{name}%-30.30{email} │ %{comment}%{padding-hard: }%{tags}"
+get AI to create a script?
+probably easier to parse in NeoMutt and output
+add dump command, just for expandos?
+	dump both old and new formats of user's config
 
 alias:
 	add %{email-bare} expando -- email address without <>s
@@ -1386,11 +1391,17 @@ parse_unhook_args with a '*' arg broken?
 
 neo-bot: emojiHTML gives "??" at the beginning of each posted line
 
-browser: add functions
-	goto-root
-	goto-next-sibling?
-	goto-previous-sibling?
-	goto-home?
+browser: add functions (+ keybindings)
+	g/		goto-root
+	gh or ~		goto-home?
+	g>		goto-next-sibling?
+	g<		goto-previous-sibling?
+				last two imply a tree structure is visible
+	--
+	gf		goto-folder
+	etc?
+or just a dyk? suggestion
+find all the notmuch bindings from the wizard, gi, ...
 
 https://django.the-box.sh/sponsors/neomutt/neomutt.svg
 
@@ -1451,14 +1462,28 @@ functions
 	Compose: ???
 	Simple: FULL line?
 
-config $ispell -> $spelling_command ?
-	expando %f %{file} (%s for compat?)
-
-<limit-current-thread> followed by <show-limit> says
-	no limit in effect
-	_could_ display "Thread of Message-Id: XYZ"
-
 replace urlview with urlscan in config/docs/spec
 
-setting history_format doesn't refresh history
+backup AI PRs
 
+"Easy"
+	Upstream commits
+	MXAPI: create/rename/delete Mailbox
+
+on success, op_run_shell_command() runs mutt_mailbox_check()
+	it should send a notification and let the Index perform the check
+
+op_toggle_mailboxes() should return FR_SUCCESS on success
+
+Index: add <browse-mailboxes> go straight to Mailboxes view of Browser
+	if `mailboxes` exist
+	equiv to `c?` or `c?<tab>` perhaps
+
+Merge TabBar with HelpBar?
+
+TabBar: which is easier?
+	1. Always create, invisible for 1 tab, pass everything through
+	2. Dynamically create on 2nd tab, reorg event passing
+prob 1.
+
+extra blank link in OpPager
