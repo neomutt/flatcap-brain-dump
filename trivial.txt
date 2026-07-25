@@ -1246,8 +1246,6 @@ move individual MenuDef and SubMenu to individual Modules?
 
 vim #RGB triple colour highlighting for neomuttrc
 
-change help "this screen" to "help screen"
-
 devel: CLI `--geometry WxH` -- fix size, e.g. for auto-screenshotting
 
 split flag chars so they can be styled individually
@@ -1413,10 +1411,6 @@ init (irc)
 update fuzzy docs for new function names
 	sidebar-search feature
 
-dyk:
-	sidebar-scoping for functions?
-	preview-scoping for functions?
-
 distinguish between MFF_DEPRECATED and MFF_SYNONYM?
 
 Add OpList to Index functions?
@@ -1428,18 +1422,12 @@ sidebar scrolling, etc
 	set menu_move_off = yes # Allow the last menu item to move off the bottom of the screen
 	set menu_scroll   = no  # Scroll the menu/index by one line, rather than a page
 
-OP_BROWSER_TELL
-	need to display full path
-	need to strip imap password, if present, see upstream
-
 generic <activate-entry> has a default of <enter>
 	ensure all dialogs that inherit this function have a specific *named* function for this action
 	this allows users to bind/macro with confidence
 	for some dialogs, e.g. alias, history, <activate-entry> is _reasonable_
 
 check all docs for renamed functions
-
-coverity defects
 
 functions
 	many dialogs use OpGeneric, where <enter> -> OP_ACTIVATE_ENTRY
@@ -1475,10 +1463,6 @@ on success, op_run_shell_command() runs mutt_mailbox_check()
 
 op_toggle_mailboxes() should return FR_SUCCESS on success
 
-Index: add <browse-mailboxes> go straight to Mailboxes view of Browser
-	if `mailboxes` exist
-	equiv to `c?` or `c?<tab>` perhaps
-
 Merge TabBar with HelpBar?
 
 TabBar: which is easier?
@@ -1487,3 +1471,23 @@ TabBar: which is easier?
 prob 1.
 
 extra blank link in OpPager
+
+https://gideonwolfe.com/posts/workflow/neomutt/intro/
+
+help screen:
+	run is_implemented(fn) ∀ functions, filter out irrelevant
+	HOW?
+	help screen only has MenuDefinition to work with (from Menu->md)
+	MenuDefinition -> SubMenu -> *const* MenuFuncOp
+	function_dispatcher() _could_ know if a function is possible
+
+expand more variables?
+	when setting config, ENV vars, NeoMutt config, backticks are expanded
+	when saving a email <save-message>, the prompt doesn't expand anything
+	it _can_ be worked around using :push <save-message>...<enter>
+	if I macro "<save-message>=mail/$wrap<enter>", when is config var expanded?
+	config time, or execution time?
+	both should be possible (with escaping)
+
+test translate/code actions
+

@@ -271,6 +271,11 @@ $signature
 	If the filename ends with a pipe ("|"), it is assumed that filename is a shell command...
 
 bind browser .. goto-parent
+	only possible with new key bindings
 
 `color options` prettiness
+
+sidebar-scoping for functions?
+preview-scoping for functions?
+	only possible with new key bindings
 
