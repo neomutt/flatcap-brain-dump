@@ -12,13 +12,13 @@ Misc - e.g. Index flag config
 :bind  [all|dialog]
 :macro [all|dialog]
 :color [all|dialog]
-:set   [all|dialog]
+:set   [all]
 
 if these become:
 	:help bind  [all|dialog]
 	:help macro [all|dialog]
 	:help color [all|dialog]
-	:help set   [all|dialog]
+	:help set   [all]
 then the central help function needs to auto-complete on the registered topics
 and after `:help topic` we need topic-specific auto-completion. HOW?
 	central auto-complete needs data about topics and their auto-completions
@@ -100,4 +100,41 @@ how to show disabled tabs?
 	e.g. browser might always display file/mailboxes/subscribed
 	but only enable the relevant tabs
 	OR only display relevant tabs, but keep the numbering consistent?
+
+formats
+
+about
+    source
+    bugs
+    contact
+    chat
+    translate
+    website
+    docs
+authors
+changelog / news
+sponsors / donate
+license
+tips
+intro
+navigation
+glossary
+faq
+
+bind/macro -> keys?
+
+help
+	info pages: color, config, ...
+	config:     option
+	function:   name or <name>
+	command:    name or :name
+	color:      name
+	store:      name
+	envvar:     name
+	hook:       name
+	pattern:
+	format: config
+	dialog:
+
+searching: ignore case, underscores/hyphens, '<>'s
 

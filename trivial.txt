@@ -1471,6 +1471,7 @@ TabBar: which is easier?
 prob 1.
 
 extra blank link in OpPager
+	and others
 
 https://gideonwolfe.com/posts/workflow/neomutt/intro/
 
@@ -1489,5 +1490,17 @@ expand more variables?
 	config time, or execution time?
 	both should be possible (with escaping)
 
-test translate/code actions
+clang-format action -- Possible future upgrades:
+	- Limit clang-format to the files that the user actually changed
+	  (it seems unfair to criticise them for someone else's formatting :-)
+	- Run clang-format on the changed files and save the diff as an artifact
+	- Commit the changes to the PR branch
+	  (in the bright future where we trust the Action implicitly :-)
+
+upload-artifact can now save a single unzipped file.
+	https://github.com/actions/upload-artifact#upload-an-individual-file-unzipped
+
+use $(nproc) rather than cpucount action
+
+dependabot: https://github.blog/security/supply-chain-security/tame-dependabot-group-your-updates-slow-the-cadence-keep-security-fast/
 
