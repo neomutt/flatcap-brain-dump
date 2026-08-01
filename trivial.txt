@@ -1470,9 +1470,6 @@ TabBar: which is easier?
 	2. Dynamically create on 2nd tab, reorg event passing
 prob 1.
 
-extra blank link in OpPager
-	and others
-
 https://gideonwolfe.com/posts/workflow/neomutt/intro/
 
 help screen:
@@ -1500,7 +1497,16 @@ clang-format action -- Possible future upgrades:
 upload-artifact can now save a single unzipped file.
 	https://github.com/actions/upload-artifact#upload-an-individual-file-unzipped
 
-use $(nproc) rather than cpucount action
-
 dependabot: https://github.blog/security/supply-chain-security/tame-dependabot-group-your-updates-slow-the-cadence-keep-security-fast/
+
+release only:
+	add link-time optimisation
+	add position-independent code options
+
+check that all upstream config is synonym'd or deprecated in neomutt
+	resolve 28 upstream config to synonym / deprecated
+
+kill macro pop_query, pop_query_d?
+
+transfer :help ideas to a separate discussion
 

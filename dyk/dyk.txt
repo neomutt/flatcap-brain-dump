@@ -279,3 +279,8 @@ sidebar-scoping for functions?
 preview-scoping for functions?
 	only possible with new key bindings
 
+Don't leave by accident
+	unbind index q
+	unbind index x
+	bind index Q quit
+
