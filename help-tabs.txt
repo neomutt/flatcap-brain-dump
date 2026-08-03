@@ -11,13 +11,13 @@ Misc - e.g. Index flag config
 
 :bind  [all|dialog]
 :macro [all|dialog]
-:color [all|dialog]
+:color
 :set   [all]
 
 if these become:
 	:help bind  [all|dialog]
 	:help macro [all|dialog]
-	:help color [all|dialog]
+	:help color
 	:help set   [all]
 then the central help function needs to auto-complete on the registered topics
 and after `:help topic` we need topic-specific auto-completion. HOW?

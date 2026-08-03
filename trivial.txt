@@ -1505,8 +1505,25 @@ release only:
 
 check that all upstream config is synonym'd or deprecated in neomutt
 	resolve 28 upstream config to synonym / deprecated
+	what about Mutt commands, functions, colour names?
 
 kill macro pop_query, pop_query_d?
 
 transfer :help ideas to a separate discussion
+
+alias: distinguish between <quit> and <exit>
+	<exit> leaves without saving changes (deletions)
+	what about additions (new aliases)?
+		when are they're persisted?
+
+bind index q noop, gives the help
+	bind index q noop # (null)
+need description for 'noop' -- "No action" or "Do nothing"
+what opcode is "noop" stored as?  OP_NULL?
+
+check new CI
+	dependabot, failed?
+	clang-format
+	clang-tidy
+	iwyu
 

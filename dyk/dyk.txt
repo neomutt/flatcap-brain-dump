@@ -280,7 +280,14 @@ preview-scoping for functions?
 	only possible with new key bindings
 
 Don't leave by accident
+	(mention $quit option)
 	unbind index q
 	unbind index x
+		won't work
+		need to explicitly bind noop to override generic menu
 	bind index Q quit
+
+should the dyk tips get installed?
+	:help tips [random]
+	link to local config snippet
 
