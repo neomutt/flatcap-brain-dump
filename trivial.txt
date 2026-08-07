@@ -427,12 +427,6 @@ browser tabs?
 
 terminal window focus in/out https://unix.stackexchange.com/a/480138
 
-upstream: 0e32b9774
-	map to change-folder (DlgBrowser)
-	index/pager
-	{ "browse-mailboxes",          OP_MAIN_BROWSE_MAILBOXES,          "y" },
-	{ "browse-mailboxes-readonly", OP_MAIN_BROWSE_MAILBOXES_READONLY, NULL },
-
 irc: jxl: is there a way to list the flags currently set for the message under the cursor? something in the same vein as the what-key function?
 
 irc: rkta: I really would like mutt to warn me when I reply to an email and already have a draft which is a reply to the same message id.
@@ -1526,4 +1520,23 @@ check new CI
 	clang-format
 	clang-tidy
 	iwyu
+
+work out effect of Mailbox.readonly / dontwrite on the 100 functions of OpIndex
+
+label / owner for all the issues/PRs
+
+add OpFuzzy to config-branch tests
+
+postponed: when selecting an email it "uses it up" (deleting it)
+	add a new <use-a-copy> function to compose from a copy
+	leaving the original intact
+	and/or add some way to edit emails in-place
+	and/or add some way to copy emails out of the postponed folder?
+
+Rename $weed -> $pager_ignore_headers ?
+
+Compose <attach-message>, message gets lost as Index Dialog is drawn
+	mutt_message(_("Tag the messages you want to attach"));
+
+sync rtd repos
 
