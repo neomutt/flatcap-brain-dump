@@ -1,0 +1,31 @@
+Functions 2.0 - De-centralised
+
+Central Function Domain, enum ∀ menu Alias, ...
+∀ FunctionSet 2 #define macros
+
+1 OPS_NAME:            OPCODE, "fn_name", "help text"
+2 OPS_NAME_DEPRECATED: "fn_name", OPCODE
+
+FunctionDomain names define FunctionSet namee (like expando names)
+	FD_ALIAS, FN_ALI_DELETE (or FDOM_, FID_?)
+one fn dispatcher per domain, check DID
+	then only deal with fn ID
+
+one enum per domain
+one unified data set per domain
+{ OPCODE, "OPCODE", "fn_name", "help text" }
+
+register_menu uses fn domain ID
+register_submenu takes data set (const)
+add bindings links "abc" to entry in data set
+:bind does the same => keymap { fdom, fid } or {data*}
+
+km_dokey() has MenuDef, finds Keymap can return data*
+who cares about "op" anyway?  it's just passed to a func dispatcher
+
+Central op_get_name/desc() still needed.  Needs MenuDef
+needs to handle error opcodes (currently negative)
+Could have an *error* domain and +ve ids
+
+Do we need macros to merge/split DID/FID into/from `int`?
+
