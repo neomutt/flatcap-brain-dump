@@ -1501,8 +1501,6 @@ check that all upstream config is synonym'd or deprecated in neomutt
 	resolve 28 upstream config to synonym / deprecated
 	what about Mutt commands, functions, colour names?
 
-kill macro pop_query, pop_query_d?
-
 transfer :help ideas to a separate discussion
 
 alias: distinguish between <quit> and <exit>
@@ -1534,9 +1532,31 @@ postponed: when selecting an email it "uses it up" (deleting it)
 	and/or add some way to copy emails out of the postponed folder?
 
 Rename $weed -> $pager_ignore_headers ?
+	default to 'true'?
 
 Compose <attach-message>, message gets lost as Index Dialog is drawn
 	mutt_message(_("Tag the messages you want to attach"));
 
 sync rtd repos
+
+update copyrights in README.md
+	cf ranking
+
+new star chart?
+	https://star-history.dera.page/#neomutt/neomutt&type=date&legend=top-left
+
+autocrypt
+	s/active/enabled/
+	s/inactive/disabled/
+
+review [clang-tidy-check] / clang-tidy-report.txt
+	for possible targets
+
+copyright messages
+	Gero Treuer <gero@70t.de>
+	Gero Treuner <gero@70t.de>
+	, and others
+
+struct SslSockData
+	boolify isopen
 
