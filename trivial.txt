@@ -1539,9 +1539,6 @@ Compose <attach-message>, message gets lost as Index Dialog is drawn
 
 sync rtd repos
 
-update copyrights in README.md
-	cf ranking
-
 new star chart?
 	https://star-history.dera.page/#neomutt/neomutt&type=date&legend=top-left
 
@@ -1552,11 +1549,22 @@ autocrypt
 review [clang-tidy-check] / clang-tidy-report.txt
 	for possible targets
 
-copyright messages
-	Gero Treuer <gero@70t.de>
-	Gero Treuner <gero@70t.de>
-	, and others
+release
+	Old jump behaviour
+	jump.rc: https://gist.github.com/flatcap/a4bcdd9513e86f70f2941bc9687cd8c2
+	s/index/generic/ ?
 
-struct SslSockData
-	boolify isopen
+Have delete functions
+	delete-message
+	delete-thread
+	delete-subthread
+	delete-pattern
+Have purge function
+	purge-message
+	purge-thread
+Add missing
+	purge-subthread
+	purge-pattern
+
+add purge to functions, rebase
 
