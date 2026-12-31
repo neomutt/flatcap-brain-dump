@@ -1539,13 +1539,6 @@ Compose <attach-message>, message gets lost as Index Dialog is drawn
 
 sync rtd repos
 
-new star chart?
-	https://star-history.dera.page/#neomutt/neomutt&type=date&legend=top-left
-
-autocrypt
-	s/active/enabled/
-	s/inactive/disabled/
-
 review [clang-tidy-check] / clang-tidy-report.txt
 	for possible targets
 
@@ -1554,17 +1547,135 @@ release
 	jump.rc: https://gist.github.com/flatcap/a4bcdd9513e86f70f2941bc9687cd8c2
 	s/index/generic/ ?
 
-Have delete functions
-	delete-message
-	delete-thread
-	delete-subthread
-	delete-pattern
-Have purge function
-	purge-message
-	purge-thread
-Add missing
-	purge-subthread
-	purge-pattern
-
 add purge to functions, rebase
+
+notmuch bad s// in the mailbox
+	mutt_debug(2, "nm: ignore id=%s, already in the m\n",
+
+irc
+	WinnerWind | sleep_time=0 has to be the best configuration option in neomut ever
+	WinnerWind | it feels so responsive now
+add to dyk?
+
+tests - restore MuttLogger
+	MuttLogger = log_disp_null;
+	MuttLogger = log_disp_terminal;
+
+* browser_function_dispatcher - Perform a Browser function - Implements ::function_dispatcher_t - @ingroup dispatcher_api
+
+editor: add functions <history-first/top>, <history-last/bottom> ?
+
+postpone dialog: allow 'x' <exit> as synonym to 'q' <quit>
+
+how many menus have <delete>/<undelete>?
+	create a OPS_GENERIC_DELETE?
+	probably not.  good to have separate IDs and descriptions for delete*
+
+fuzzy search, <Alt-?> shows editor help, but not fuzzy functions
+
+give a prefix for these special functions? OP_SYS_ ?
+	#define OP_REPAINT     (-3) ///< Repaint is needed
+	#define OP_TIMEOUT     (-2) ///< 1 second with no events
+	#define OP_ABORT       (-1) ///< $abort_key pressed (Ctrl-G)
+
+translations:
+	./usage.c:177: warning: Message contains an embedded URL.  Better move it out of the translatable string, see https://www.gnu.org/software/gettext/manual/html_node/No-embedded-URLs.html
+	./usage.c:285: warning: Message contains an embedded email address.  Better move it out of the translatable string, see https://www.gnu.org/software/gettext/manual/html_node/No-embedded-URLs.html
+	./version.c:103: warning: Message contains an embedded URL.  Better move it out of the translatable string, see https://www.gnu.org/software/gettext/manual/html_node/No-embedded-URLs.html
+	./version.c:103: warning: Message contains an embedded email address.  Better move it out of the translatable string, see https://www.gnu.org/software/gettext/manual/html_node/No-embedded-URLs.html
+
+AppStream: common fields - add donation, screenshots, translate
+	160 <url type="homepage">       
+	 65 <url type="bugtracker">
+	 45 <url type="translate">     
+	 44 <url type="donation">
+	 41 <url type="details">
+	 40 <url type="vcs-browser">
+	 29 <url type="help">
+	 28 <url type="contribute">
+	  9 <url type="contact">
+	  7 <url type="faq">
+
+move neo/help-issues to a separate repo
+	add readme
+	link issues back to repo
+
+docs, front matter reference source code, e.g.
+	reference/functions/alias.md
+	source: OpAlias, AliasDefaultBindings, OpGeneric, GenericDefaultBindings
+	last-checked: 0000-00-00
+
+copilot MixedCase for (and comments)
+	check docs, NOTE case-insensitive
+	<backspace>   <Backspace>
+	<delete>      <Delete>
+	<down>        <Down>
+	<end>         <End>
+	<home>        <Home>
+	<keypadenter> <KeypadEnter>
+	<left>        <Left>
+	<pagedown>    <PageDown>
+	<pageup>      <PageUp>
+	<right>       <Right>
+	<space>       <Space>
+	<up>          <Up>
+
+Mutt config missing from NeoMutt
+	set attach_save_charset_convert       = ask-yes
+	set background_confirm_quit           = yes
+	set background_edit                   = no
+	set background_format                 = "%10S %7p %s"
+	set browser_sticky_cursor             = yes
+	set dotlock_program                   = "/usr/bin/mutt_dotlock"
+	set entropy_file                      = ""
+	set error_history                     = 30
+	set fcc_delimiter                     = ""
+	set header_cache_compress             = yes
+	set header_cache_pagesize             = 16384
+	set imap_reconnect_sleep              = 5
+	set imap_reconnect_tries              = 3
+	set muttlisp_inline_eval              = no
+	set send_multipart_alternative        = no
+	set send_multipart_alternative_filter = ""
+	set sidebar_relative_shortpath_indent = no
+	set sidebar_use_mailbox_shortcuts     = no
+	set smime_sign_opaque_command         = ""
+	set socket_receive_timeout            = 0
+	set socket_send_timeout               = 0
+	set sort_browser_mailboxes            = unsorted
+		browser_sort
+	set sort_thread_groups                = aux
+	set ssl_usesystemcerts                = yes
+	set ssl_use_sslv2                     = no
+		ssl_use_sslv2
+	set ssl_verify_host_override          = ""
+	set ssl_verify_partial_chains         = no
+	set wrapmargin                        = 0
+		deprecated
+
+have coded %{uptime}
+	create an %{idle-time} HOW?
+	who's keeping track?
+	Use this to pick a good time to notify the user:
+		"New features", etc
+
+cs/sk translations are long-ish, but still leave 7 chars free after lots of octal
+	49 Zadajte klávesy (alebo stlačte %s pre zrušenie): 
+	49 Zadejte klávesy (nebo stiskněte %s pro zrušení): 
+	            1         2         3         4         5         6         7         8
+	   12345678901234567890123456789012345678901234567890123456789012345678901234567890
+	49 Zadejte klávesy (nebo stiskněte %s pro zrušení): 😼  <360><237><230><274>       
+
+help translate / translation
+	Single paragraph describing the state of the translation:
+		Once in native language, once in English
+	Author: John Doe
+	Completion: 86%
+	AI Assisted: 10% ???
+		"Please help review/improve this translation"
+	Missing: 4%
+	Help: link to translate page
+
+AI translations
+	how do we mark AI translations, such that they're *used* but still flagged for human review
 
